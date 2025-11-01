@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "silvernote": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "tsx",
+        "C:/Users/felix/OneDrive/Documents/SilverCore/app/silvernote_mcp/src/app.ts"
+      ]
+    }
+  }
+}

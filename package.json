@@ -1,31 +1,27 @@
 {
-  "name": "silvernote_mcp",
+  "name": "silvernote-mcp",
   "version": "1.0.0",
-  "description": "",
-  "main": "app.js",
+  "description": "Silvernote MCP Server",
+  "type": "module",
+  "main": "dist/app.js",
+  "bin": {
+    "silvernote-mcp": "./dist/app.js"
+  },
   "scripts": {
+    "dev": "tsx watch src/app.ts",
+    "build": "tsc && chmod +x dist/app.js",
     "start": "node dist/app.js",
-    "dev": "npm run build && npm start",
-    "build": "npx tsc"
+    "inspector": "npx @modelcontextprotocol/inspector dist/app.js"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/SilverCore-Git/silvernote_mcp.git"
-  },
-  "keywords": [],
-  "author": "",
+  "keywords": ["mcp", "silvernote"],
+  "author": "Your Name",
   "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/SilverCore-Git/silvernote_mcp/issues"
-  },
-  "homepage": "https://github.com/SilverCore-Git/silvernote_mcp#readme",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.20.2",
-    "zod": "^3.25.76"
+    "@modelcontextprotocol/sdk": "^0.5.0"
   },
   "devDependencies": {
-    "@types/node": "^24.9.2",
-    "typescript": "^5.9.3"
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.3",
+    "tsx": "^4.7.0"
   }
 }
