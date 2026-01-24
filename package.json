@@ -1,0 +1,38 @@
+{
+  "name": "silvernote_mcp",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "nodemon dist/index.js",
+    "dev": "npm run build && npm run start"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SilverCore-Git/silvernote_mcp.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/SilverCore-Git/silvernote_mcp/issues"
+  },
+  "homepage": "https://github.com/SilverCore-Git/silvernote_mcp#readme",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.3",
+    "jsdom": "^27.4.0",
+    "node-fetch": "^3.3.2",
+    "prosemirror-model": "^1.25.4",
+    "socket.io-client": "^4.8.3",
+    "y-prosemirror": "^1.3.7",
+    "yjs": "^13.6.29",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^27.0.0",
+    "@types/node": "^25.0.10",
+    "@types/node-fetch": "^2.6.13"
+  }
+}
