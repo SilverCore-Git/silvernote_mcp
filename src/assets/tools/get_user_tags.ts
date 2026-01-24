@@ -1,5 +1,5 @@
-import tags from "../../../assets/ts/tags.js";
-import { Tool } from "../MCPTypes.js";
+import tags from "../database/tags";
+import { Tool } from "../MCPTypes";
 import { z } from "zod";
 
 
@@ -14,7 +14,7 @@ const get_user_tags: Tool = {
         end: z.number().describe('end index')
     },
 
-    handler: async (parms) => {
+    handler: async (parms: any) => {
 
         const tag = (await tags.getTagsByUserId(parms.userID)).tags;
         const slicedTags = tag.slice(parms.start, parms.end);

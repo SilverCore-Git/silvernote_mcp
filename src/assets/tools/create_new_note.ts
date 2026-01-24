@@ -1,7 +1,7 @@
 import { randomUUID } from "crypto";
-import notes from "../../../assets/ts/notes.js";
-import type { Note } from "../../../assets/ts/types.js";
-import { Tool } from "../MCPTypes.js";
+import notes from "../database/notes";
+import type { Note } from "../database/types";
+import { Tool } from "../MCPTypes";
 import { z } from "zod";
 
 
@@ -17,7 +17,7 @@ const create_new_note: Tool = {
         content: z.string().describe('The content of the note wright on HTML'),
     },
 
-    handler: async (parms) => {
+    handler: async (parms: any) => {
 
         const note: Note = {
             uuid: randomUUID(),

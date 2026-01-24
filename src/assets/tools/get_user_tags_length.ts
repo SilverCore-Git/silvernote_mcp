@@ -1,5 +1,5 @@
-import tags from "../../../assets/ts/tags.js";
-import { Tool } from "../MCPTypes.js";
+import tags from "../database/tags";
+import { Tool } from "../MCPTypes";
 import { z } from "zod";
 
 
@@ -12,7 +12,7 @@ const get_user_tags_length: Tool = {
         userID: z.string()
     },
 
-    handler: async (parms) => {
+    handler: async (parms: any) => {
 
         const alltags = (await tags.getTagsByUserId(parms.userID)).tags;
 

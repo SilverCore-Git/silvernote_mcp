@@ -1,5 +1,5 @@
-import notes from "../../../assets/ts/notes.js";
-import { Tool } from "../MCPTypes.js";
+import notes from "../database/notes";
+import { Tool } from "../MCPTypes";
 import { z } from "zod";
 
 
@@ -12,7 +12,7 @@ const get_note: Tool = {
         uuid: z.string().describe('note uuid')
     },
 
-    handler: async (parms) => {
+    handler: async (parms: any) => {
 
         const note = (await notes.getNoteByUUID(parms.uuid)).note;
         

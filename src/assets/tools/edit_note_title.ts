@@ -1,5 +1,5 @@
-import { Tool } from "../MCPTypes.js";
-import useWS from "../utils/useWS.js";
+import { Tool } from "../MCPTypes";
+import useWS from "../utils/useWS";
 import { z } from "zod";
 
 
@@ -13,7 +13,7 @@ const edit_note_title: Tool = {
         title: z.string().describe('new title of the note'),
     },
 
-    handler: async (parms) => {
+    handler: async (parms: any) => {
 
         const { socket } = useWS(parms.uuid);
 

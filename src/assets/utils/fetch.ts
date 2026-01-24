@@ -1,5 +1,6 @@
 import _fetch from 'node-fetch'
-const USER_AGENT = "silvernote-mcp/1.0";
+import { version } from '../../../package.json'
+const USER_AGENT = `silvernote-mcp/${version}`;
 
 export default async function fetch(url: string, parms: any) 
 {
@@ -9,4 +10,8 @@ export default async function fetch(url: string, parms: any)
             "User-Agent": USER_AGENT
         }
     })
+}
+
+export {
+    USER_AGENT
 }

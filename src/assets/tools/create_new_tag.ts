@@ -1,8 +1,8 @@
 import { randomUUID } from "crypto";
-import type { Tag } from "../../../assets/ts/types.js";
-import { Tool } from "../MCPTypes.js";
+import type { Tag } from "../database/types";
+import { Tool } from "../MCPTypes";
 import { z } from "zod";
-import tags from "../../../assets/ts/tags.js";
+import tags from "../database/tags";
 
 
 const create_new_tag: Tool = {
@@ -16,7 +16,7 @@ const create_new_tag: Tool = {
         color: z.string().describe('Tag color on hex format (ex: #000000)')
     },
 
-    handler: async (parms) => {
+    handler: async (parms: any) => {
 
         const tag: Tag = {
             uuid: randomUUID(),

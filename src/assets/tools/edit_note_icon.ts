@@ -1,5 +1,5 @@
-import { Tool } from "../MCPTypes.js";
-import useWS from "../utils/useWS.js";
+import { Tool } from "../MCPTypes";
+import useWS from "../utils/useWS";
 import { z } from "zod";
 
 
@@ -13,7 +13,7 @@ const edit_note_icon: Tool = {
         icon: z.string().describe('new icon of the note, link only (ex: emojiapi.dev)'),
     },
 
-    handler: async (parms) => {
+    handler: async (parms: any) => {
 
         const { socket } = useWS(parms.uuid);
 

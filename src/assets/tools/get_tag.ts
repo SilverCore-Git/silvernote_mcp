@@ -1,5 +1,5 @@
-import tags from "../../../assets/ts/tags.js";
-import { Tool } from "../MCPTypes.js";
+import tags from "../database/tags";
+import { Tool } from "../MCPTypes";
 import { z } from "zod";
 
 
@@ -12,7 +12,7 @@ const get_tag: Tool = {
         uuid: z.string().describe('tag uuid')
     },
 
-    handler: async (parms) => {
+    handler: async (parms: any) => {
 
         const tag = (await tags.getTagByUUID(parms.uuid)).tag;
         
