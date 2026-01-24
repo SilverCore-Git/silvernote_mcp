@@ -1,6 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { SSEServerTransport } from "@modelcontextprotocol/sdk/server/sse.js";
 import express, { type Request, type Response } from "express";
+import cors from 'cors';
 import pkg from "../package.json";
 const { version } = pkg;
 import 'dotenv/config';
@@ -16,7 +17,6 @@ const server = new McpServer({
 // load MCP tools
 import tools from "./assets/tools/index.js";
 import type { Tool } from "./assets/MCPTypes.js";
-import path from "node:path";
 import authenticate from "./assets/utils/authenticate";
 
 tools.forEach((tool: Tool) => {
@@ -31,6 +31,7 @@ tools.forEach((tool: Tool) => {
 
 // create express server
 const app = express();
+app.use(cors({ origin: process.env.ORIGIN || "*" }));
 
 const transports = new Map<string, SSEServerTransport>();
 
