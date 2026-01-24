@@ -2,6 +2,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { SSEServerTransport } from "@modelcontextprotocol/sdk/server/sse.js";
 import express, { type Request, type Response } from "express";
 import cors from 'cors';
+import morgan from 'morgan';
 import pkg from "../package.json";
 const { version } = pkg;
 import 'dotenv/config';
@@ -32,6 +33,7 @@ tools.forEach((tool: Tool) => {
 // create express server
 const app = express();
 app.use(cors({ origin: process.env.ORIGIN || "*" }));
+app.use(morgan('dev'))
 
 const transports = new Map<string, SSEServerTransport>();
 
